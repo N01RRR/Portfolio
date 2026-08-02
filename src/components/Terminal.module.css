@@ -1,0 +1,145 @@
+/* Terminal Container */
+.terminal {
+  background: #0d0d0d;
+  border: 1px solid #222;
+  border-radius: 8px;
+  overflow: hidden;
+  font-family: 'Fira Code', 'Courier New', Courier, monospace;
+  font-size: 0.85rem;
+  box-shadow: 0 10px 30px rgba(0, 0, 0, 0.5);
+  width: 100%;
+  box-sizing: border-box;
+}
+
+/* Header Bar */
+.termHeader {
+  background: #161616;
+  padding: 8px 14px;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  border-bottom: 1px solid #222;
+}
+
+.termTitle {
+  color: #888;
+  font-size: 0.75rem;
+}
+
+.termDots {
+  display: flex;
+  gap: 6px;
+}
+
+.dotRed,
+.dotYellow,
+.dotGreen {
+  width: 10px;
+  height: 10px;
+  border-radius: 50%;
+}
+
+.dotRed {
+  background: #ff5f56;
+}
+
+.dotYellow {
+  background: #ffbd2e;
+}
+
+.dotGreen {
+  background: #27c93f;
+}
+
+/* Terminal Body */
+.termBody {
+  padding: 14px;
+  max-height: 320px;
+  overflow-y: auto;
+  color: #ccc;
+  line-height: 1.5;
+  position: relative;
+}
+
+/* Text Output Styling */
+.cmd {
+  color: #50fa7b;
+  font-weight: bold;
+}
+
+.comment {
+  color: #6272a4;
+  font-style: italic;
+}
+
+.ok {
+  color: #50fa7b;
+}
+
+.err {
+  color: #ff5555;
+}
+
+.out {
+  color: #f8f8f2;
+}
+
+.ascii {
+  color: #ff79c6;
+  font-family: monospace;
+  white-space: pre;
+  line-height: 1.1;
+  font-size: 0.75rem;
+}
+
+.matrixText {
+  color: #00ff66;
+  font-family: monospace;
+  white-space: pre;
+  line-height: 1.2;
+  text-shadow: 0 0 5px #00ff66;
+}
+
+/* Input Row */
+.inputRow {
+  display: flex;
+  align-items: center;
+  margin-top: 4px;
+}
+
+.inputField {
+  background: transparent;
+  border: none;
+  outline: none;
+  color: #f8f8f2;
+  font-family: inherit;
+  font-size: inherit;
+  width: 100%;
+  padding: 0;
+  margin: 0;
+}
+
+/* Custom Scrollbar */
+.termBody::-webkit-scrollbar {
+  width: 6px;
+}
+
+.termBody::-webkit-scrollbar-thumb {
+  background: #222;
+  border-radius: 3px;
+}
+
+@keyframes blink {
+  0%, 100% { opacity: 1; }
+  50% { opacity: 0; }
+}
+
+@media (max-width: 768px) {
+  .terminal {
+    font-size: 0.75rem;
+  }
+  .termBody {
+    max-height: 240px;
+    padding: 10px;
+  }
+}
