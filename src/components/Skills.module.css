@@ -13,7 +13,10 @@
   overflow: hidden;
   transition: background 0.2s;
 }
-.card:hover { background: #111; }
+
+.card:hover {
+  background: var(--hover-bg);   /* <--- changed */
+}
 
 .card::after {
   content: '';

@@ -1,24 +1,44 @@
 @import url('https://fonts.googleapis.com/css2?family=Share+Tech+Mono&family=Space+Grotesk:wght@300;400;500;600;700&family=Space+Mono:ital,wght@0,400;0,700;1,400&display=swap');
 
+/* ── Dark Mode Variables (Default) ── */
 :root {
-  --bg:      #050505;
-  --surface: #0a0a0a;
-  --card:    #0e0e0e;
-  --border:  #1c1c1c;
-  --line:    #222222;
-  --muted:   #3a3a3a;
-  --dim:     #666666;
-  --text:    #e8e8e8;
-  --white:   #ffffff;
-  --accent:  #ff2d55;
-  --accent2: #7b2fff;
-  --mono:    'Share Tech Mono', monospace;
-  --sans:    'Space Grotesk', sans-serif;
+  --bg:          #050505;
+  --surface:     #0a0a0a;
+  --card:        #0e0e0e;
+  --hover-bg:    #1c1c1c;           /* subtle dark hover */
+  --border:      #1c1c1c;
+  --line:        #222222;
+  --muted:       #94a3b8;           /* lighter for readability */
+  --dim:         #cbd5e1;           /* lighter for readability */
+  --text:        #f1f5f9;           /* lighter, warm white */
+  --heading:     #ffffff;
+  --accent:      #ff2d55;
+  --accent2:     #7b2fff;
+  --scanline-op: 0.08;
+  --mono:        'Share Tech Mono', monospace;
+  --sans:        'Space Grotesk', sans-serif;
 }
 
+/* ── Light Mode ── */
+[data-theme='light'] {
+  --bg:          #eef0f3;
+  --surface:     #f7f8fa;
+  --card:        #ffffff;
+  --hover-bg:    #f1f5f9;           /* very light grey – almost white */
+  --border:      #d1d5db;
+  --line:        #e5e7eb;
+  --muted:       #64748b;
+  --dim:         #334155;
+  --text:        #0f172a;           /* dark, high contrast */
+  --heading:     #111827;
+  --accent:      #e11d48;
+  --accent2:     #6d28d9;
+  --scanline-op: 0.015;
+}
+
+/* ── Global Reset & Base ── */
 *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
 html { scroll-behavior: smooth; }
-
 body {
   background: var(--bg);
   color: var(--text);
@@ -27,37 +47,34 @@ body {
   line-height: 1.6;
   overflow-x: hidden;
   cursor: crosshair;
+  transition: background-color 0.25s ease, color 0.25s ease;
 }
-
 body::before {
   content: '';
   position: fixed;
   inset: 0;
-  background: repeating-linear-gradient(
-    0deg, transparent, transparent 2px,
-    rgba(0,0,0,0.08) 2px, rgba(0,0,0,0.08) 4px
-  );
+  background: repeating-linear-gradient(0deg, transparent, transparent 2px,
+    rgba(0,0,0,var(--scanline-op)) 2px, rgba(0,0,0,var(--scanline-op)) 4px);
   pointer-events: none;
   z-index: 9999;
 }
-
 body::after {
   content: '';
   position: fixed;
   inset: 0;
   background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 256 256' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.9' numOctaves='4' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)' opacity='1'/%3E%3C/svg%3E");
-  opacity: 0.025;
+  opacity: 0.02;
   pointer-events: none;
   z-index: 9998;
 }
-
-::-webkit-scrollbar { width: 3px; }
+::-webkit-scrollbar { width: 4px; }
 ::-webkit-scrollbar-track { background: var(--bg); }
 ::-webkit-scrollbar-thumb { background: var(--muted); }
 
-/* ── Shared section layout ── */
-.section-wrapper { border-bottom: 1px solid var(--border); }
+h1, h2, h3, h4, h5, h6 { color: var(--heading); letter-spacing: -0.01em; }
 
+/* ── Shared Section Layout ── */
+.section-wrapper { border-bottom: 1px solid var(--border); }
 .section-header {
   display: flex;
   align-items: baseline;
@@ -65,8 +82,8 @@ body::after {
   padding: 28px 60px 20px;
   border-bottom: 1px solid var(--border);
   margin-bottom: 40px;
+  background: var(--surface);
 }
-
 .section-title {
   font-family: var(--mono);
   font-size: 11px;
@@ -76,59 +93,74 @@ body::after {
   display: flex;
   align-items: center;
   gap: 14px;
+  font-weight: 600;
 }
 .section-title::before {
   content: attr(data-index);
   color: var(--accent);
   font-size: 10px;
 }
-
 .section-count {
   font-family: var(--mono);
   font-size: 10px;
   color: var(--muted);
   letter-spacing: 0.1em;
 }
-
 .section-body { padding: 0 60px 60px; }
+
+:root {
+  --term-header-bg: #1a1a1a;   /* dark mode */
+}
+[data-theme='light'] {
+  --term-header-bg: #e5e7eb;   /* light grey */
+}
 
 /* ── Buttons ── */
 .btn-primary {
   font-family: var(--mono);
   font-size: 11px;
+  font-weight: 700;
   letter-spacing: 0.14em;
   text-transform: uppercase;
   text-decoration: none;
   color: var(--bg);
-  background: var(--white);
+  background: var(--text);
   padding: 12px 28px;
   display: inline-block;
-  transition: background 0.15s, color 0.15s;
+  transition: background 0.15s, color 0.15s, border-color 0.15s;
   cursor: crosshair;
-  border: none;
+  border: 1px solid var(--text);
 }
-.btn-primary:hover { background: var(--accent); color: var(--white); }
-
+.btn-primary:hover {
+  background: var(--accent);
+  border-color: var(--accent);
+  color: #ffffff;
+}
 .btn-ghost {
   font-family: var(--mono);
   font-size: 11px;
+  font-weight: 600;
   letter-spacing: 0.14em;
   text-transform: uppercase;
   text-decoration: none;
-  color: var(--dim);
+  color: var(--text);
   border: 1px solid var(--border);
+  background: var(--surface);
   padding: 12px 28px;
   display: inline-block;
-  transition: border-color 0.15s, color 0.15s;
+  transition: all 0.15s;
   cursor: crosshair;
-  background: transparent;
 }
-.btn-ghost:hover { border-color: var(--text); color: var(--white); }
+.btn-ghost:hover {
+  border-color: var(--text);
+  background: var(--card);
+}
 
-/* ── Eyebrow label ── */
+/* ── Eyebrow ── */
 .eyebrow {
   font-family: var(--mono);
-  font-size: 10px;
+  font-size: 11px;
+  font-weight: 700;
   letter-spacing: 0.2em;
   color: var(--accent);
   text-transform: uppercase;
@@ -138,6 +170,20 @@ body::after {
   gap: 10px;
 }
 .eyebrow::before { content: ''; width: 30px; height: 1px; background: var(--accent); }
+
+/* ─── Fade-in on scroll ─── */
+.fade-in {
+  opacity: 0;
+  transform: translateY(40px);
+  transition: opacity 0.8s cubic-bezier(0.16, 1, 0.3, 1),
+              transform 0.8s cubic-bezier(0.16, 1, 0.3, 1);
+  will-change: opacity, transform;
+}
+
+.fade-in-visible {
+  opacity: 1 !important;
+  transform: translateY(0) !important;
+}
 
 @keyframes blink  { 50% { opacity: 0; } }
 @keyframes pulse  { 0%,100% { opacity: 1; } 50% { opacity: 0.3; } }

@@ -5,14 +5,25 @@ const links = ['About', 'Skills', 'Projects', 'Experience', 'Contact'];
 
 export default function Navbar() {
   const [clock, setClock] = useState('--:--:--');
+  const [theme, setTheme] = useState(() => {
+    const saved = localStorage.getItem('theme');
+    if (saved) return saved;
+    return window.matchMedia('(prefers-color-scheme: light)').matches ? 'light' : 'dark';
+  });
 
   useEffect(() => {
-    const tick = () =>
-      setClock(new Date().toLocaleTimeString('en-GB', { hour12: false }));
+    const tick = () => setClock(new Date().toLocaleTimeString('en-GB', { hour12: false }));
     tick();
     const id = setInterval(tick, 1000);
     return () => clearInterval(id);
   }, []);
+
+  useEffect(() => {
+    document.documentElement.setAttribute('data-theme', theme);
+    localStorage.setItem('theme', theme);
+  }, [theme]);
+
+  const toggleTheme = () => setTheme(prev => prev === 'dark' ? 'light' : 'dark');
 
   return (
     <nav className={styles.nav}>
@@ -20,21 +31,24 @@ export default function Navbar() {
         <span className={styles.logoMark} />
         NOIR.DEV
       </div>
-
       <ul className={styles.links}>
-        {links.map((l) => (
+        {links.map(l => (
           <li key={l}>
             <a href={`#${l.toLowerCase()}`} className={styles.link}>
-              {l}
+              // {l.toUpperCase()}
             </a>
           </li>
         ))}
       </ul>
-
-      <div className={styles.status}>
-        <span className={styles.dot} />
-        <span>{clock}</span>
-        <span style={{ color: 'var(--muted)' }}>&nbsp;// SYSTEM ONLINE</span>
+      <div className={styles.statusGroup}>
+        <div className={styles.clockContainer}>
+          <span className={styles.dot} />
+          <span className={styles.clockText}>{clock}</span>
+          <span className={styles.statusLabel}>&nbsp;// ONLINE</span>
+        </div>
+        <button onClick={toggleTheme} className={styles.themeBtn}>
+          {theme === 'dark' ? 'LIGHT MODE' : 'DARK MODE'}
+        </button>
       </div>
     </nav>
   );

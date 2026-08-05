@@ -1,29 +1,33 @@
 /* Terminal Container */
 .terminal {
-  background: #0d0d0d;
-  border: 1px solid #222;
+  background: var(--surface);
+  border: 1px solid var(--border);
   border-radius: 8px;
   overflow: hidden;
   font-family: 'Fira Code', 'Courier New', Courier, monospace;
   font-size: 0.85rem;
-  box-shadow: 0 10px 30px rgba(0, 0, 0, 0.5);
+  box-shadow: 0 10px 30px rgba(0, 0, 0, 0.08);
   width: 100%;
   box-sizing: border-box;
+  transition: background-color 0.25s ease, border-color 0.25s ease;
 }
 
 /* Header Bar */
 .termHeader {
-  background: #161616;
+  background: var(--line); /* Light gray in light mode, dark gray in dark mode */
   padding: 8px 14px;
   display: flex;
   justify-content: space-between;
   align-items: center;
-  border-bottom: 1px solid #222;
+  border-bottom: 1px solid var(--border);
+  transition: background-color 0.25s ease, border-color 0.25s ease;
 }
 
 .termTitle {
-  color: #888;
+  color: var(--dim);
   font-size: 0.75rem;
+  font-weight: 600;
+  letter-spacing: 0.05em;
 }
 
 .termDots {
@@ -56,36 +60,37 @@
   padding: 14px;
   max-height: 320px;
   overflow-y: auto;
-  color: #ccc;
+  color: var(--text);
   line-height: 1.5;
   position: relative;
+  background: var(--surface);
 }
 
 /* Text Output Styling */
 .cmd {
-  color: #50fa7b;
+  color: var(--accent, #10b981);
   font-weight: bold;
 }
 
 .comment {
-  color: #6272a4;
+  color: var(--muted);
   font-style: italic;
 }
 
 .ok {
-  color: #50fa7b;
+  color: #10b981;
 }
 
 .err {
-  color: #ff5555;
+  color: #ef4444;
 }
 
 .out {
-  color: #f8f8f2;
+  color: var(--text);
 }
 
 .ascii {
-  color: #ff79c6;
+  color: #ec4899;
   font-family: monospace;
   white-space: pre;
   line-height: 1.1;
@@ -93,11 +98,11 @@
 }
 
 .matrixText {
-  color: #00ff66;
+  color: #12f80a;
   font-family: monospace;
   white-space: pre;
   line-height: 1.2;
-  text-shadow: 0 0 5px #00ff66;
+  text-shadow: 0 0 5px rgba(9, 255, 0, 0.973);
 }
 
 /* Input Row */
@@ -111,7 +116,7 @@
   background: transparent;
   border: none;
   outline: none;
-  color: #f8f8f2;
+  color: var(--text);
   font-family: inherit;
   font-size: inherit;
   width: 100%;
@@ -125,7 +130,7 @@
 }
 
 .termBody::-webkit-scrollbar-thumb {
-  background: #222;
+  background: var(--border);
   border-radius: 3px;
 }
 

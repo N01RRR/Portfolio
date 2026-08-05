@@ -12,7 +12,10 @@
   background: var(--card);
   transition: background 0.2s;
 }
-.row:hover { background: #0f0f0f; }
+
+.row:hover {
+  background: var(--hover-bg);   /* <--- changed */
+}
 
 .left {
   padding: 24px 20px;
@@ -21,7 +24,6 @@
   flex-direction: column;
   gap: 6px;
 }
-
 .date {
   font-family: var(--mono);
   font-size: 9px;
@@ -29,7 +31,6 @@
   color: var(--accent);
   text-transform: uppercase;
 }
-
 .place {
   font-family: var(--mono);
   font-size: 11px;
@@ -38,20 +39,17 @@
 }
 
 .right { padding: 24px 28px; }
-
 .title {
   font-size: 16px;
   font-weight: 600;
   color: var(--white);
   margin-bottom: 8px;
 }
-
 .desc {
   font-size: 13px;
   color: var(--dim);
   line-height: 1.7;
 }
-
 .tags { display: flex; flex-wrap: wrap; gap: 5px; margin-top: 12px; }
 .tag {
   font-family: var(--mono);
